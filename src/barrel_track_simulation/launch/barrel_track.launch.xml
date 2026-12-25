@@ -1,0 +1,30 @@
+<launch>
+  <arg name="gui" default="true" description="Show the Gazebo window"/>
+
+  <!-- Simulator: the track, the MIRTE Pioneer robot and the person -->
+  <set_env name="GAZEBO_MODEL_PATH" value="$(env GAZEBO_MODEL_PATH ''):$(find-pkg-share barrel_track_simulation)/models"/>
+  <include file="$(find-pkg-share gazebo_ros)/launch/gazebo.launch.py">
+    <arg name="world" value="$(find-pkg-share barrel_track_simulation)/worlds/barrel_track.world"/>
+    <arg name="gui" value="$(var gui)"/>
+    <!-- Physics waits for the cameras, so slow computers give the same result. -->
+    <arg name="lockstep" value="true"/>
+  </include>
+  <node pkg="robot_state_publisher" exec="robot_state_publisher" namespace="mirte">
+    <param name="robot_description" type="str" value="$(command 'xacro $(find-pkg-share mirte_pioneer_description)/urdf/mirte/mirte.xacro realsense_enable:=true camera_enable:=false sonar_enable:=false intensity_enable:=false lidar_enable:=false')"/>
+    <param name="use_sim_time" value="true"/>
+  </node>
+  <node pkg="gazebo_ros" exec="spawn_entity.py" args="-entity mirte -topic /mirte/robot_description -robot_namespace mirte -x -0.6 -y 0.0 -z 0.05"/>
+
+  <!-- Perception -->
+  <node pkg="pcl_obstacle_detector" exec="obstacle_detector_node">
+    <param name="use_sim_time" value="true"/>
+  </node>
+  <node pkg="barrel_track_simulation" exec="person_detector.py">
+    <param name="use_sim_time" value="true"/>
+  </node>
+
+  <!-- Control -->
+  <node pkg="barrel_controller" exec="barrel_controller_node" output="screen">
+    <param name="use_sim_time" value="true"/>
+  </node>
+</launch>

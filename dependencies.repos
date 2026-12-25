@@ -1,0 +1,6 @@
+# A snapshot of one commit: the full history of this repository is 580 MB.
+repositories:
+  mirte-ros-packages:
+    type: tar
+    url: https://github.com/mirte-robot/mirte-ros-packages/archive/9435eeffc98cd850a3e085d6ea6b5b2585ee7bd1.tar.gz
+    version: mirte-ros-packages-9435eeffc98cd850a3e085d6ea6b5b2585ee7bd1

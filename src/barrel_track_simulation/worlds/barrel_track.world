@@ -1,0 +1,120 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <world name="barrel_track">
+    <scene>
+      <ambient>0.5 0.5 0.5 1</ambient>
+      <background>0.62 0.75 0.88 1</background>
+      <shadows>true</shadows>
+    </scene>
+    <light name="sun" type="directional">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.9 0.88 0.82 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.4 0.5 -0.9</direction>
+    </light>
+
+    <model name="ground">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal><size>40 40</size></plane></geometry>
+        </collision>
+        <visual name="visual">
+          <cast_shadows>false</cast_shadows>
+          <geometry><plane><normal>0 0 1</normal><size>40 40</size></plane></geometry>
+          <material>
+            <ambient>0.30 0.42 0.25 1</ambient>
+            <diffuse>0.42 0.58 0.35 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <road name="road">
+      <width>1.5</width>
+      <point>-3.00 0.000 0.001</point>
+      <point>-0.20 0.000 0.001</point>
+      <point>0.00 0.000 0.001</point>
+      <point>0.20 0.011 0.001</point>
+      <point>0.40 0.043 0.001</point>
+      <point>0.60 0.095 0.001</point>
+      <point>0.80 0.163 0.001</point>
+      <point>1.00 0.246 0.001</point>
+      <point>1.20 0.338 0.001</point>
+      <point>1.40 0.436 0.001</point>
+      <point>1.60 0.535 0.001</point>
+      <point>1.80 0.629 0.001</point>
+      <point>2.00 0.715 0.001</point>
+      <point>2.20 0.788 0.001</point>
+      <point>2.40 0.845 0.001</point>
+      <point>2.60 0.882 0.001</point>
+      <point>2.80 0.899 0.001</point>
+      <point>3.00 0.894 0.001</point>
+      <point>3.20 0.868 0.001</point>
+      <point>3.40 0.822 0.001</point>
+      <point>3.60 0.758 0.001</point>
+      <point>3.80 0.678 0.001</point>
+      <point>4.00 0.588 0.001</point>
+      <point>4.20 0.492 0.001</point>
+      <point>4.40 0.393 0.001</point>
+      <point>4.60 0.297 0.001</point>
+      <point>4.80 0.208 0.001</point>
+      <point>5.00 0.131 0.001</point>
+      <point>5.20 0.069 0.001</point>
+      <point>5.40 0.026 0.001</point>
+      <point>5.60 0.003 0.001</point>
+      <point>5.80 0.000 0.001</point>
+      <point>6.20 0.000 0.001</point>
+      <point>9.00 0.000 0.001</point>
+      <material>
+        <script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/DarkGrey</name></script>
+      </material>
+    </road>
+
+    <!-- The barrels follow a bend in the road, 1.2 m apart. -->
+    <include><uri>model://barrel</uri><name>barrel_01</name><pose>0.07 0.60 0 0 0 0</pose></include>
+    <include><uri>model://barrel</uri><name>barrel_02</name><pose>0.13 -0.60 0 0 0 0</pose></include>
+    <include><uri>model://barrel</uri><name>barrel_03</name><pose>0.43 0.67 0 0 0 0</pose></include>
+    <include><uri>model://barrel</uri><name>barrel_04</name><pose>0.77 -0.48 0 0 0 0</pose></include>
+    <include><uri>model://barrel</uri><name>barrel_05</name><pose>0.85 0.84 0 0 0 0</pose></include>
+    <include><uri>model://barrel</uri><name>barrel_06</name><pose>1.35 -0.25 0 0 0 0</pose></include>
+    <include><uri>model://barrel</uri><name>barrel_07</name><pose>1.34 1.07 0 0 0 0</pose></include>
+    <include><uri>model://barrel</uri><name>barrel_08</name><pose>1.86 -0.00 0 0 0 0</pose></include>
+    <include><uri>model://barrel</uri><name>barrel_09</name><pose>1.89 1.32 0 0 0 0</pose></include>
+    <include><uri>model://barrel</uri><name>barrel_10</name><pose>2.31 0.19 0 0 0 0</pose></include>
+    <include><uri>model://barrel</uri><name>barrel_11</name><pose>2.52 1.48 0 0 0 0</pose></include>
+    <include><uri>model://barrel</uri><name>barrel_12</name><pose>2.68 0.29 0 0 0 0</pose></include>
+    <include><uri>model://barrel</uri><name>barrel_13</name><pose>3.18 1.48 0 0 0 0</pose></include>
+    <include><uri>model://barrel</uri><name>barrel_14</name><pose>3.02 0.29 0 0 0 0</pose></include>
+    <include><uri>model://barrel</uri><name>barrel_15</name><pose>3.80 1.32 0 0 0 0</pose></include>
+    <include><uri>model://barrel</uri><name>barrel_16</name><pose>3.40 0.19 0 0 0 0</pose></include>
+    <include><uri>model://barrel</uri><name>barrel_17</name><pose>4.36 1.08 0 0 0 0</pose></include>
+    <include><uri>model://barrel</uri><name>barrel_18</name><pose>3.84 0.00 0 0 0 0</pose></include>
+    <include><uri>model://barrel</uri><name>barrel_19</name><pose>4.85 0.84 0 0 0 0</pose></include>
+    <include><uri>model://barrel</uri><name>barrel_20</name><pose>4.35 -0.25 0 0 0 0</pose></include>
+    <include><uri>model://barrel</uri><name>barrel_21</name><pose>5.28 0.67 0 0 0 0</pose></include>
+    <include><uri>model://barrel</uri><name>barrel_22</name><pose>4.92 -0.48 0 0 0 0</pose></include>
+    <include><uri>model://barrel</uri><name>barrel_23</name><pose>5.64 0.60 0 0 0 0</pose></include>
+    <include><uri>model://barrel</uri><name>barrel_24</name><pose>5.56 -0.60 0 0 0 0</pose></include>
+
+    <!-- A person waits beside the road and walks onto it when the robot gets near. -->
+    <actor name="person">
+      <skin><filename>walk.dae</filename></skin>
+      <animation name="standing"><filename>stand.dae</filename></animation>
+      <animation name="walking"><filename>walk.dae</filename><interpolate_x>true</interpolate_x></animation>
+      <script>
+        <loop>false</loop>
+        <auto_start>true</auto_start>
+        <trajectory id="0" type="standing">
+          <waypoint><time>0</time><pose>7.4 2.4 0 0 0 -1.571</pose></waypoint>
+          <waypoint><time>26</time><pose>7.4 2.4 0 0 0 -1.571</pose></waypoint>
+        </trajectory>
+        <trajectory id="1" type="walking">
+          <waypoint><time>0</time><pose>7.4 2.4 0 0 0 -1.571</pose></waypoint>
+          <waypoint><time>3</time><pose>7.4 0 0 0 0 -1.571</pose></waypoint>
+        </trajectory>
+      </script>
+    </actor>
+  </world>
+</sdf>
