@@ -1,0 +1,7 @@
+build/
+install/
+log/
+__pycache__/
+
+# Fetched with vcs import
+src/mirte-ros-packages/
